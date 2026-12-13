@@ -2141,6 +2141,10 @@ a:has(> .visually-hidden) {
   color: var(--color-text-secondary);
 }
 
+.anais-destaque__desc + .anais-destaque__desc {
+  margin-top: var(--space-8);
+}
+
 .anais-lista {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
