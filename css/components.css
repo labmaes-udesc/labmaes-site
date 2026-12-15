@@ -2145,6 +2145,25 @@ a:has(> .visually-hidden) {
   margin-top: var(--space-8);
 }
 
+/* Links dentro de texto corrido: o reset global (a { color: inherit; text-decoration: none })
+   deixa o link igual ao texto. Estes blocos recebem a mesma marcação dos .normas-card. */
+.section-body a,
+.anais-destaque__desc a,
+.submissao-card__desc a,
+.etapas-list a,
+.regra-card__item a,
+.event-callout__body a {
+  color: var(--color-brand-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Em fundo vermelho o link mantém a cor do texto e se distingue pelo sublinhado */
+.section--red .section-body a,
+.section--red .event-callout__body a {
+  color: inherit;
+}
+
 .anais-lista {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
