@@ -1,0 +1,12 @@
+[
+  {
+    "check": "copy-headings",
+    "target": "h2#producoes-h",
+    "reason": "EX-9: a lista de substantivos do verificador é em inglês; todos os títulos nomeiam a coisa (Produções, Projetos, Equipe) ou são nomes próprios"
+  },
+  {
+    "check": "card-layout",
+    "target": "section#equipe",
+    "reason": "Grade de pessoas: é a receita people-row da própria skill, quatro retratos iguais; pessoa sem foto recebe módulos (EX-5)"
+  }
+]

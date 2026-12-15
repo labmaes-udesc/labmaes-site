@@ -713,6 +713,12 @@ Esperado no `git status`: nenhum arquivo de `assets/`, `marca/` ou `shots/` da t
 
 ### Tarefa B1: Tela 01 — Home (desktop e mobile)
 
+> **Estado em 2026-12-15: aguardando aprovação do usuário (Tarefa B0, Passo 8).** A 2ª versão segue as
+> referências de `design-systems/references/` (menu em cápsulas, hero em galeria, mosaico de blocos, rodapé
+> como módulo gigante). Verificação, avisos aceitos e conteúdo a confirmar: `design-systems/telas/01-home/verificacao.md`.
+> **Retomar por:** validação e ajustes da Home; depois do "aprovado", gate (Passo 8), commit (Passo 9) e Tarefa B2.
+> O `/extract-ds` (Tarefa C1) ainda precisa ser copiado do computador antigo.
+
 A home é uma tela só, responsiva: as capturas em 1440 e 390 cobrem as telas "home desktop" e "home mobile" da spec (as duas issues fecham juntas).
 
 - **slug:** `01-home` · **categoria:** "laboratório de pesquisa, ensino e extensão em Moda, Artes, Ensino e Sociedade" · **ação principal:** "Conhecer as produções"

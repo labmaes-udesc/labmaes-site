@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Cria ou atualiza a pasta de uma tela-chave (plan v2 da Fase 2, Tarefa A4).
 # Uso: tools/ds/preparar-tela.sh <slug>     ex.: tools/ds/preparar-tela.sh 01-home
-# Copia o kit da design-taste-frontend (assets/), a camada de marca, as fontes e as texturas
-# aprovadas. Nunca sobrescreve o index.html de uma tela que já existe.
+# Copia o kit da design-taste-frontend (assets/), a camada de marca, as fontes, as texturas
+# aprovadas, as composições de módulos, as fotos reais e os logos (marca/). Nunca sobrescreve o index.html de uma tela que já existe.
 set -euo pipefail
 
 slug="${1:?uso: tools/ds/preparar-tela.sh <slug>}"
@@ -20,6 +20,11 @@ cp assets/fonts/Poppins-*.woff2 assets/fonts/Thunder-BoldHC.woff2 "$tela/marca/f
 if compgen -G "design-systems/marca/textura/*" > /dev/null; then
   cp design-systems/marca/textura/* "$tela/marca/textura/"
 fi
+mkdir -p "$tela/marca/logos"
+cp -r design-systems/marca/modulos design-systems/marca/fotos "$tela/marca/"
+cp assets/img/convidados/mara-rubia.webp "$tela/marca/fotos/"
+cp assets/logos/logo-labmaes-vermelho.svg assets/logos/logo-labmaes-branco.svg assets/logos/logo-ceart.svg assets/logos/logo-fapesc.svg \
+  assets/logos/logo-abepem.svg "$tela/marca/logos/"
 
 if [ ! -f "$tela/index.html" ]; then
   cp "$skill/assets/starter.html" "$tela/index.html"

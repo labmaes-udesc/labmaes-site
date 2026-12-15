@@ -2,8 +2,9 @@
    Fonte: Manual de Marca e css/tokens.css do site atual. Carregar depois de assets/system.css. */
 
 @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* O kit usa peso 500 em rótulos, botões e títulos de card: a SemiBold cobre 500 e 600. */
 /* Thunder: só depois da Tarefa A5 (licença para web). Sem licença, Poppins Black (fonts/Poppins-Black.woff2). */
 @font-face { font-family: "Thunder"; src: url("fonts/Thunder-BoldHC.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
@@ -39,15 +40,33 @@
   --display-weight: 700;
   --display-tracking: 0;
 
-  /* raios derivados dos módulos do manual (quadrado de canto arredondado) */
+  /* textura como detalhe (spec 2.4): grão de papel em SVG, aplicado só onde a tela pedir */
+  --textura-grao: url("textura/grao.svg");
+}
+
+/* Raios derivados dos módulos do manual (quadrado de canto arredondado). O seletor com data-radius
+   vence os do kit (html[data-radius] e html[data-buttons]), que viriam por cima de um :root simples. */
+:root, :root[data-radius][data-buttons] {
   --r-sm: 8px;
   --r-md: 16px;
   --r-lg: 24px;
   --r-btn: 999px;
-
-  /* textura como detalhe (spec 2.4): grão de papel em SVG, aplicado só onde a tela pedir */
-  --textura-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .16 0 0 0 0 .4 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --r-bloco: 40px;   /* blocos de cor: produções, mosaico, projetos, rodapé */
+  --vao: 8px;        /* vão entre blocos que formam um conjunto */
 }
+
+/* Títulos (spec 2.2). A Thunder é de alto contraste: abaixo de uns 50 px as hastes finas do E, do L e do A
+   somem na tela ("Equipe" lê-se "Iquipe"). Por isso ela fica só no título de impacto (h1), com um reforço
+   mínimo no traço, e os títulos de seção usam a Poppins Bold. No h1 as duas fontes do manual se misturam:
+   .impacto marca as palavras em Thunder. */
+:root { --t-h2: clamp(34px, 2.5vw + 24px, 60px); }
+h1, .t-h1 { font-family: var(--font-text); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
+.impacto { font-family: var(--font-display); font-size: 1.2em; font-weight: 700; line-height: .8; letter-spacing: 0; -webkit-text-stroke: .009em currentColor; }
+h2, .t-h2 { font-family: var(--font-text); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }
+
+/* Ícone modular por tipo de conteúdo, sempre com rótulo (EX-6) */
+.tipo { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.tipo > svg { flex: none; width: 20px; height: 20px; }
 
 /* Utilitário de textura: um elemento com data-textura="grao" ganha o grão por cima do próprio fundo */
 [data-textura="grao"] { background-image: var(--textura-grao); background-repeat: repeat; }
