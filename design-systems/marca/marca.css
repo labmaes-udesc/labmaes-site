@@ -1,0 +1,72 @@
+/* Camada de marca do LabMAES sobre o kit da design-taste-frontend (spec da Fase 2, seções 2 e 4.1).
+   Fonte: Manual de Marca e css/tokens.css do site atual. Carregar depois de assets/system.css. */
+
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* O kit usa peso 500 em rótulos, botões e títulos de card: a SemiBold cobre 500 e 600. */
+/* Thunder: só depois da Tarefa A5 (licença para web). Sem licença, Poppins Black (fonts/Poppins-Black.woff2). */
+@font-face { font-family: "Thunder"; src: url("fonts/Thunder-BoldHC.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* paleta do manual (spec 2.1) */
+  --marca-azul: #302A66;
+  --marca-vermelho: #B10000;
+  --marca-verde: #00523C;
+  --marca-laranja: #F44F21;
+  --marca-rosa: #F4BEBE;
+  --marca-gelo: #F0F0FF;
+
+  /* tokens do kit (system.css) apontados para a marca */
+  --p-bg: var(--marca-gelo);
+  --p-surface: #FFFFFF;
+  --p-ink: var(--marca-azul);
+  --p-muted: rgba(48, 42, 102, 0.78);
+  --p-accent: var(--marca-vermelho);
+  --p-accent-ink: #FFFFFF;
+  --p-action: var(--marca-vermelho);
+  --p-action-ink: #FFFFFF;
+  --p-inv-bg: var(--marca-azul);
+  --p-inv-surface: #3B3477;
+  --p-inv-ink: var(--marca-gelo);
+  --p-inv-muted: rgba(240, 240, 255, 0.82);
+  --p-inv-accent: var(--marca-gelo);
+  --p-inv-accent-ink: var(--marca-azul);
+  --p-inv-action: var(--marca-gelo);
+  --p-inv-action-ink: var(--marca-azul);
+
+  --font-display: "Thunder", "Poppins", system-ui, sans-serif;
+  --font-text: "Poppins", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+
+  /* textura como detalhe (spec 2.4): grão de papel em SVG, aplicado só onde a tela pedir */
+  --textura-grao: url("textura/grao.svg");
+}
+
+/* Raios derivados dos módulos do manual (quadrado de canto arredondado). O seletor com data-radius
+   vence os do kit (html[data-radius] e html[data-buttons]), que viriam por cima de um :root simples. */
+:root, :root[data-radius][data-buttons] {
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-btn: 999px;
+  --r-bloco: 40px;   /* blocos de cor: produções, mosaico, projetos, rodapé */
+  --vao: 8px;        /* vão entre blocos que formam um conjunto */
+}
+
+/* Títulos (spec 2.2). A Thunder é de alto contraste: abaixo de uns 50 px as hastes finas do E, do L e do A
+   somem na tela ("Equipe" lê-se "Iquipe"). Por isso ela fica só no título de impacto (h1), com um reforço
+   mínimo no traço, e os títulos de seção usam a Poppins Bold. No h1 as duas fontes do manual se misturam:
+   .impacto marca as palavras em Thunder. */
+:root { --t-h2: clamp(34px, 2.5vw + 24px, 60px); }
+h1, .t-h1 { font-family: var(--font-text); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
+.impacto { font-family: var(--font-display); font-size: 1.2em; font-weight: 700; line-height: .8; letter-spacing: 0; -webkit-text-stroke: .009em currentColor; }
+h2, .t-h2 { font-family: var(--font-text); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }
+
+/* Ícone modular por tipo de conteúdo, sempre com rótulo (EX-6) */
+.tipo { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.tipo > svg { flex: none; width: 20px; height: 20px; }
+
+/* Utilitário de textura: um elemento com data-textura="grao" ganha o grão por cima do próprio fundo */
+[data-textura="grao"] { background-image: var(--textura-grao); background-repeat: repeat; }

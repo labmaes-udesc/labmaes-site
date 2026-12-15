@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LabMAES: Laboratório de Moda, Artes, Ensino e Sociedade da Udesc</title>
+<meta name="description" content="Pesquisa, ensino e extensão em moda, artes e educação no Centro de Artes da Udesc, em Florianópolis. Produções, projetos e o seminário Caminhos do Contemporâneo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LabMAES: Laboratório de Moda, Artes, Ensino e Sociedade da Udesc">
+<meta property="og:description" content="Pesquisa, ensino e extensão em moda, artes e educação no Centro de Artes da Udesc, em Florianópolis.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/modulos/icone.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F0F0FF">
+<!-- <link rel="canonical" href="https://labmaes.com.br/"> entra quando a home for migrada (Fase 3) -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="marca/marca.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* ---------- Menu: cápsulas encostadas num painel branco de cantos redondos (ref. navbar) ---------- */
+  .nav { --bg: #fff; --canto: 28px; border-bottom: 0; border-radius: 0 0 var(--canto) var(--canto); }
+  .nav::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--canto); margin-top: calc(-1 * var(--canto)); z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle at 100% 0, transparent calc(var(--canto) - .5px), var(--marca-azul) var(--canto)) 0 0 / var(--canto) 100% no-repeat,
+      radial-gradient(circle at 0 0, transparent calc(var(--canto) - .5px), var(--marca-azul) var(--canto)) 100% 0 / var(--canto) 100% no-repeat; }
+  @media (min-width: 1024px) {
+    .nav__links { gap: 0; align-items: center; }
+    .nav__link { height: 44px; padding: 0 18px; border-radius: 999px; background: var(--marca-gelo); font-weight: 600; }
+    .nav__link::before { display: none; }
+    .nav__link:hover, .nav__link:focus-visible { background: var(--marca-azul); color: #fff; }
+  }
+
+  /* ---------- Botão com a seta num círculo encostado (ref. navbar) ---------- */
+  .btn--seta { position: relative; margin-right: var(--btn-h); font-weight: 600; }
+  .btn--seta::after { content: ""; position: absolute; left: calc(100% + 1px); top: -1px; width: var(--btn-h); height: var(--btn-h); border-radius: 50%;
+    background: var(--action) var(--seta) center / 18px no-repeat; transition: transform var(--dur) var(--ease); }
+  :root { --seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E");
+          --seta-azul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23302A66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E"); }
+  @media (hover: hover) and (pointer: fine) { .btn--seta:hover::after, a.bloco:hover .seta { transform: translateX(3px); } }
+  .seta { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff var(--seta-azul) center / 18px no-repeat; transition: transform var(--dur) var(--ease); }
+
+  /* ---------- Hero: galeria de módulos de ponta a ponta, texto à direita, título gigante (ref. navbar/galeria) ---------- */
+  .hero--galeria { --hgap: 20px; --hpadb: 40px; }
+  .hero--galeria .hero-text { display: flex; flex-direction: column; gap: 32px; height: 100%; }
+  .hero--galeria .hero__stage { order: -1; flex: 1 1 0; min-height: 0; margin: 0 calc(50% - 50vw); border-radius: 0; background: none; overflow: clip; }
+  .hero--galeria .hero__stage img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .hero__apoio { order: 0; display: grid; gap: var(--s-5); }
+  .hero__apoio p { font-size: var(--t-lead); line-height: 1.5; }
+  .hero--galeria h1 { order: 1; font-size: clamp(39px, 5.5vw + 14px, 96px); line-height: 1; letter-spacing: -0.045em; text-wrap: wrap; }
+  @media (min-width: 1024px) { .hero__apoio { width: calc(50% - var(--gutter) / 2); margin-left: auto; } }
+
+  /* ---------- Blocos de cor ---------- */
+  .bloco { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--s-6); border-radius: var(--r-bloco); background-color: var(--cor, var(--marca-gelo)); color: var(--tinta, var(--ink)); overflow: clip;
+    transition: transform var(--dur) var(--ease); }
+  .bloco--vermelho { --cor: var(--marca-vermelho); --tinta: #fff; }
+  .bloco--verde { --cor: var(--marca-verde); --tinta: #fff; }
+  .bloco--azul { --cor: var(--marca-azul); --tinta: #fff; }
+  .bloco--rosa { --cor: var(--marca-rosa); --tinta: var(--marca-azul); }
+  .bloco--laranja { --cor: var(--marca-laranja); --tinta: var(--marca-azul); }   /* só texto grande (spec 2.1) */
+  .bloco h3 { font: 700 clamp(22px, .5vw + 19px, 26px)/1.15 var(--font-text); letter-spacing: -0.025em; }
+  .bloco p { color: inherit; }
+  .bloco .tipo { align-self: flex-start; justify-self: start; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #fff; color: var(--marca-azul); }
+  .bloco__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); }
+  .bloco__pe > div { display: grid; gap: var(--s-2); }
+  @media (hover: hover) and (pointer: fine) { a.bloco:hover { transform: translateY(-2px); } }
+  a.bloco:active { transform: scale(.985); }
+
+  /* Laboratório: o parágrafo de abertura acompanha o título */
+  #laboratorio .mo-pc__text > p { font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; margin-top: calc(-1 * var(--s-3)); }
+  #laboratorio .mo-pc__visuals { border-radius: var(--r-bloco); border: 0; }
+
+  /* Produções: três blocos encostados, como a galeria */
+  #producoes .galeria { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #producoes .bloco > img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; margin-block: var(--s-5); }
+  #producoes .bloco h3 { min-height: 3.36em; display: flex; align-items: flex-end; }
+  #producoes .bloco__pe p { min-height: 4.5em; line-height: 1.5; }
+
+  /* Caminhos: mosaico (ref. section1) */
+  #caminhos .mosaico { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--vao); }
+  #caminhos .bloco--azul { justify-content: space-between; gap: var(--s-5); }
+  #caminhos .bloco--azul > div { display: grid; gap: var(--s-4); }
+  #caminhos .bloco--azul { --action: #fff; --action-ink: var(--marca-azul); }
+  #caminhos .bloco--azul .btn--seta { align-self: flex-start; }
+  #caminhos .bloco--azul .btn--seta::after { background-image: var(--seta-azul); }
+  #caminhos .arte { padding: 0; }
+  #caminhos .arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 50%; }
+  #caminhos .edicoes { justify-content: space-between; gap: var(--s-4); }
+  .capsulas { display: flex; flex-wrap: wrap; gap: 4px; }
+  .capsulas a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-width: 84px; min-height: 56px; padding: 0 var(--s-4); border: 1.5px solid var(--marca-azul); border-radius: 999px; font-weight: 700; font-size: 18px; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .capsulas a:hover { background: var(--marca-azul); color: #fff; }
+  #caminhos .numero { justify-content: center; padding-block: 0; border-radius: var(--r-bloco) 130px 130px var(--r-bloco) / var(--r-bloco) 50% 50% var(--r-bloco); }
+  #caminhos .numero p { font: 700 clamp(60px, 6.4vw, 96px)/1 var(--font-display); -webkit-text-stroke: .006em currentColor; }
+
+  /* Projetos: duas faixas empilhadas */
+  #projetos .faixas { flex: 1 1 auto; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--vao); }
+  #projetos .bloco { padding: 28px var(--s-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+  #projetos .bloco > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 100%; }
+  #projetos .bloco > div > .bloco__link { display: inline-flex; align-items: center; gap: var(--s-3); margin-top: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  #projetos .bloco > div > p:not(.tipo) { max-width: 48ch; }
+  #projetos .bloco > img { width: 100%; height: 100%; max-height: 190px; object-fit: contain; object-position: 100% 50%; }
+
+  /* Equipe: retratos encostados */
+  #equipe .tile__media { border-radius: var(--r-bloco); }
+  #equipe .tile h3 { font: 700 22px/1.2 var(--font-text); letter-spacing: -0.025em; }
+  #equipe .tile > div:last-child { display: grid; gap: var(--s-1); }
+
+  /* ---------- Fechamento e rodapé: um módulo gigante com o logotipo (ref. footer) ---------- */
+  .btn--xl { font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
+  footer.closing { padding-bottom: var(--s-4); }
+  footer.closing > .wrap { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-7); }
+  .closing .chamada { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); }
+  .rodape { margin-inline: calc(50% - 50vw + var(--s-4)); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6);
+    padding: 56px 64px 56px max(150px, 14vw); border-radius: 290px var(--r-bloco) var(--r-bloco) 290px / 50% var(--r-bloco) var(--r-bloco) 50%; background: var(--marca-vermelho); color: #fff; --ink: #fff; --muted: #fff; --action: #fff; --line: rgba(255, 255, 255, .3); }
+  .rodape address { font-style: normal; font-size: var(--t-body); line-height: 1.6; }
+  .rodape .lema { font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: var(--s-4); max-width: 16ch; }
+  .footer .rodape ul { font-size: var(--t-body); }
+  .footer .rodape h3 { font-weight: 700; color: #fff; }
+  .rodape ul a { transition: text-decoration-color var(--dur) var(--ease); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+  .rodape ul a:hover { color: #fff; text-decoration-color: currentColor; }
+  .rodape__base { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); }
+  .rodape__base > img { width: min(62%, 800px); height: auto; }
+  .apoios { display: grid; gap: var(--s-3); }
+  .apoios p { font-size: var(--t-small); }
+  .apoios ul { justify-self: start; display: flex; align-items: center; gap: var(--s-5); padding: 10px 28px; border-radius: 999px; background: #fff; }
+  .apoios img { height: 48px; width: auto; }
+
+  /* ---------- 1024 a 1279 ---------- */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .bloco { padding: var(--s-5); }
+    .nav__link { padding: 0 12px; }
+    #projetos .bloco { padding: 18px var(--s-5); }
+    #projetos .bloco > div { gap: 6px; }
+    #projetos .bloco > img { max-height: 130px; }
+    .bloco h3 { font-size: 22px; }
+    :root { --t-h2: 44px; }
+    #caminhos h2 { font-size: 40px; }
+    #caminhos .bloco { padding: 22px; }
+    #caminhos .bloco--azul, #caminhos .bloco--azul > div { gap: var(--s-3); }
+    #caminhos .t-lead { font-size: var(--t-body); }
+    .capsulas a { min-width: 0; min-height: 48px; padding: 0 var(--s-2); }
+    .rodape { padding-block: 32px; gap: var(--s-4); }
+  }
+  @media (min-width: 1024px) and (max-height: 800px) {
+    .hero--galeria h1 { font-size: clamp(39px, 5.4vw, 80px); }
+    .hero--galeria .hero-text { gap: 22px; }
+    .rodape__base > img { width: min(50%, 480px); }
+    footer.closing > .wrap { row-gap: var(--s-5); }
+  }
+
+  /* na folha do menu, o botão abre espaço para a própria seta */
+  @media (max-width: 1023px) { .nav.is-open .nav__actions .btn--seta { width: calc(100% - var(--btn-h)); } }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #laboratorio:not(.is-live) .mo-pc__steps { gap: var(--s-5); }
+    #laboratorio:not(.is-live) .mo-pc__step { padding-top: var(--s-5); }
+    #laboratorio:not(.is-live) .mo-pc__visual > img { max-height: 14svh; }
+    #producoes .galeria { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+    #producoes .bloco { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-6); }
+    #producoes .bloco > img { grid-column: 2; grid-row: 1 / -1; height: 150px; margin: 0; align-self: center; }
+    #producoes .bloco > .bloco__pe { grid-column: 1; }
+    #producoes .bloco h3, #producoes .bloco__pe p { min-height: 0; }
+    #producoes .seta { display: none; }
+    #caminhos .mosaico { grid-template-rows: auto auto auto; }
+    #caminhos .bloco--azul, #caminhos .arte { grid-column: 1 / -1; }
+    #caminhos .bloco--azul { min-height: 300px; }
+    #caminhos .arte { min-height: 220px; }
+    #caminhos .mosaico { grid-template-rows: auto minmax(200px, 1fr) auto; }
+    #projetos .bloco > img { max-height: 150px; }
+    #equipe .tile--portrait { --tile-ratio: 4 / 3; }
+    #equipe .grid { row-gap: var(--s-6); }
+    .closing .btn--xl { height: var(--btn-h); font-size: var(--t-body); }
+    footer.closing > .wrap { row-gap: var(--s-5); }
+    /* em pé, o módulo do rodapé vira um arco: a curva fica em cima, longe dos textos */
+    .rodape { padding: 72px 56px 40px; gap: var(--s-5); border-radius: 50% 50% var(--r-bloco) var(--r-bloco) / 260px 260px var(--r-bloco) var(--r-bloco); }
+    .rodape .grid > .span-4 { text-align: center; }
+    .rodape .lema { margin-inline: auto; }
+    .capsulas a { flex-basis: 40%; }
+    #caminhos .numero { border-radius: var(--r-bloco) 90px 90px var(--r-bloco) / var(--r-bloco) 50% 50% var(--r-bloco); }
+    .footer .rodape .footer__col { grid-column: auto / span 4; }
+    .rodape__base > img { width: 100%; }
+  }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 639px) {
+    :root { --r-bloco: 32px; }
+    .nav { --canto: 22px; }
+    /* a ação principal não cabe ao lado do logo e do menu: no celular ela fica no hero e na folha do menu */
+    .nav:not(.is-open) .nav__actions { display: none; }
+    .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+    .btn-row > .btn--seta, .closing .btn--seta { width: calc(100% - var(--btn-h)); }
+    .closing .btn--xl { height: var(--btn-h); font-size: var(--t-body); }
+    .hero--galeria { --hgap: 14px; --hpadb: 28px; }
+    .hero--galeria .hero-text { gap: 20px; }
+    .hero--galeria .hero__stage { min-height: 200px; }
+    .hero--galeria h1 { order: 0; text-wrap: balance; }
+    .hero__apoio { order: 1; gap: var(--s-4); }
+    .hero__apoio .btn-row { gap: 0; }
+    .bloco { padding: var(--s-5); }
+    main > #laboratorio[data-moment]:not(.is-live) { min-height: 200lvh; }
+    #laboratorio:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: 30svh; }
+    #producoes, #caminhos { --hm: 2; }
+    #producoes .galeria { grid-template-columns: minmax(0, 1fr); }
+    #producoes .bloco > img { flex: 1 1 130px; margin-block: var(--s-4); }
+    #producoes .bloco h3, #producoes .bloco__pe p { min-height: 0; }
+    #caminhos .mosaico { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(280px, 1fr) auto auto; }
+    #caminhos .bloco--azul { min-height: 420px; }
+    #caminhos .edicoes { gap: var(--s-5); }
+    .capsulas a { flex-basis: 40%; }
+    #caminhos .numero { min-height: 150px; border-radius: var(--r-bloco) 75px 75px var(--r-bloco) / var(--r-bloco) 50% 50% var(--r-bloco); }
+    #caminhos .numero p { font-size: 84px; }
+    #projetos .bloco { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s-3); padding: 20px; }
+    #projetos .bloco > div { gap: var(--s-2); height: auto; }
+    #projetos .bloco > img { position: absolute; top: 20px; right: 20px; width: 110px; height: 44px; }
+    #equipe .tile--portrait { --tile-ratio: 1; }
+    footer.closing { --hm: 1; }
+    footer.closing > .wrap { row-gap: var(--s-6); }
+    .rodape { margin-inline: calc(50% - 50vw + var(--s-2)); padding: 64px 24px 28px; border-radius: 50% 50% var(--r-bloco) var(--r-bloco) / 170px 170px var(--r-bloco) var(--r-bloco); gap: var(--s-5); }
+    .rodape .lema { margin-inline: auto; margin-bottom: var(--s-3); font-size: 22px; }
+    .rodape address { font-size: var(--t-small); }
+    /* contato em cápsulas, como as redes na referência section1 */
+    .rodape .contato { grid-column: 1 / -1; }
+    .rodape .contato h3 { display: none; }
+    .rodape .contato ul { display: flex; flex-wrap: wrap; gap: 4px; }
+    .rodape .contato li { flex: 1 1 auto; min-width: 0; }
+    .rodape .contato a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border: 1.5px solid #fff; border-radius: 999px; font-weight: 600; font-size: var(--t-small); }
+    .rodape .footer__col h3 { margin-bottom: 0; }
+    .footer .rodape ul { gap: 0; font-size: 15px; }
+    footer.closing > .wrap { grid-template-columns: minmax(0, 1fr); }
+    .rodape .grid { row-gap: var(--s-5); }
+    .rodape .grid > .span-4 { text-align: center; }
+    .rodape__base > img { width: 100%; order: 1; }
+    .apoios { width: 100%; }
+    .apoios ul { justify-self: stretch; }
+    .apoios ul { justify-content: space-between; gap: var(--s-3); padding-inline: 22px; }
+    .apoios img { height: 40px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: service (laboratório universitário; site-kind other)
+     deal: nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs, buttons block
+     Segunda versão, a partir de design-systems/references/: menu em cápsulas e hero em galeria (navbar-gallery),
+     mosaico de blocos em Caminhos (section1) e rodapé como módulo gigante com o logotipo (footer).
+     moments: pinned-chapters em #laboratorio (photo-chapters saiu primeiro e foi sorteado de novo: não há fotos reais)
+     Paleta, fontes e raios: marca/marca.css (Manual de Marca), sem start.mjs (plan da Fase 2, Tarefa B0). -->
+
+<!-- Ícones modulares por tipo de conteúdo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-anais" viewBox="0 0 20 20"><path fill="#B10000" d="M5 0h15a5 5 0 0 1-5 5H0a5 5 0 0 1 5-5zM5 7.5h15a5 5 0 0 1-5 5H0a5 5 0 0 1 5-5zM5 15h15a5 5 0 0 1-5 5H0a5 5 0 0 1 5-5z"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 20 20"><path fill="#302A66" d="M10 0v20H0V10A10 10 0 0 1 10 0z"/><path fill="#F44F21" d="M10 0a10 10 0 0 1 10 10v10H10z"/></symbol>
+  <symbol id="i-revista" viewBox="0 0 20 20"><path fill="#00523C" d="M10 0v10H0A10 10 0 0 1 10 0zM20 10a10 10 0 0 1-10 10V10z"/><path fill="#F44F21" d="M10 0a10 10 0 0 1 10 10H10zM0 10h10v10A10 10 0 0 1 0 10z"/></symbol>
+  <symbol id="i-projeto" viewBox="0 0 20 20"><path fill="#302A66" d="M10 0a10 10 0 1 1 0 20H0V10A10 10 0 0 1 10 0z"/><path fill="#F4BEBE" d="M10 5a5 5 0 1 1 0 10H5v-5a5 5 0 0 1 5-5z"/></symbol>
+</svg>
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir para o conteúdo</a>
+    <a class="nav__logo" href="#top" aria-label="LabMAES, início"><img src="marca/logos/logo-labmaes-vermelho.svg" alt="" width="132" height="24"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#laboratorio">Laboratório</a></div>
+      <div class="nav__item"><a class="nav__link" href="#producoes">Produções</a></div>
+      <div class="nav__item"><a class="nav__link" href="#caminhos">Caminhos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#equipe">Equipe</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--seta" href="#producoes">Conhecer as produções</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero hero--galeria" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <h1 id="hero-h">Laboratório de <span class="impacto">Moda</span>, <span class="impacto">Artes</span>, <span class="impacto">Ensino</span> e <span class="impacto">Sociedade</span></h1>
+      <div class="hero__apoio">
+        <p class="hero__lead">Pesquisa, ensino e extensão no Centro de Artes da Udesc, em Florianópolis. Desde 2017, realiza o Caminhos do Contemporâneo.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--seta" href="#producoes">Conhecer as produções</a><a class="btn btn--secondary" href="#projetos">Ver os projetos</a></div>
+      </div>
+      <div class="hero__stage"><picture>
+        <source media="(max-width: 1023px)" srcset="marca/modulos/hero-galeria-alta.svg" width="500" height="400">
+        <img src="marca/modulos/hero-galeria.svg" width="1300" height="300" alt="Módulos da marca em volta da foto de um caderno de plano de ação, com colagens e textos impressos" fetchpriority="high">
+      </picture></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="laboratorio" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="laboratorio-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="laboratorio-h">O que o laboratório faz</h2>
+        <p>O LabMAES articula moda, artes, design e educação como campos interdependentes de criação, formação e produção de conhecimento.</p>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Ensino</h3>
+            <p>Da educação básica à pós-graduação, com práticas pedagógicas, formação docente e experiências sensíveis de aprendizagem.</p>
+            <figure class="mo-pc__visual"><img src="marca/modulos/ensino.svg" alt="" width="400" height="300" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Pesquisa</h3>
+            <p>Iniciação científica, pós-graduação e grupo de pesquisa, com formações conjuntas e produção coletiva de conhecimento.</p>
+            <figure class="mo-pc__visual"><img src="marca/modulos/pesquisa.svg" alt="" width="400" height="300" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Extensão</h3>
+            <p>Ações educativas em diálogo com a sociedade, com formação continuada e práticas em contextos de ensino não formal.</p>
+            <figure class="mo-pc__visual"><img src="marca/modulos/extensao.svg" alt="" width="400" height="300" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="producoes" aria-labelledby="producoes-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="producoes-h">Produções em destaque</h2></div>
+      <div class="galeria">
+        <a class="bloco bloco--vermelho" href="https://labmaes.com.br/assets/anais/anais-7-caminhos-2026.pdf">
+          <span class="tipo"><svg aria-hidden="true"><use href="#i-anais"/></svg>Anais, 2026</span>
+          <img src="marca/modulos/anais.svg" alt="" width="300" height="200" loading="lazy">
+          <div class="bloco__pe"><div><h3>Anais do 7º Caminhos do Contemporâneo</h3><p>Comunicações orais e resumos expandidos dos pôsteres, em PDF.</p></div><span class="seta" aria-hidden="true"></span></div>
+        </a>
+        <a class="bloco bloco--verde" href="https://labmaes.com.br/eventos/caminhos-do-contemporaneo/2026/anais/">
+          <span class="tipo"><svg aria-hidden="true"><use href="#i-livro"/></svg>Livro, 2019</span>
+          <img src="marca/modulos/livro.svg" alt="" width="300" height="200" loading="lazy">
+          <div class="bloco__pe"><div><h3>Caminhos do Contemporâneo e Saberes Sensíveis</h3><p>Textos das três primeiras edições do seminário.</p></div><span class="seta" aria-hidden="true"></span></div>
+        </a>
+        <a class="bloco bloco--azul" href="https://www.revistas.udesc.br/index.php/ensinarmode">
+          <span class="tipo"><svg aria-hidden="true"><use href="#i-revista"/></svg>Revista, desde 2017</span>
+          <img src="marca/modulos/revista.svg" alt="" width="300" height="200" loading="lazy">
+          <div class="bloco__pe"><div><h3>Revista de Ensino em Artes, Moda e Design</h3><p>Dois dossiês por ano e fluxo contínuo de artigos.</p></div><span class="seta" aria-hidden="true"></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="caminhos" aria-labelledby="caminhos-h">
+    <div class="wrap">
+      <div class="mosaico">
+        <div class="bloco bloco--azul">
+          <div>
+            <h2 id="caminhos-h">Seminário Caminhos do Contemporâneo</h2>
+            <p class="t-lead">Pesquisas e práticas de criação em artes, moda e design. A 7ª edição aconteceu em agosto de 2026, na Udesc Ceart e on-line.</p>
+          </div>
+          <a class="btn btn--primary btn--seta" href="https://labmaes.com.br/eventos/caminhos-do-contemporaneo/2026/">Ver a 7ª edição</a>
+        </div>
+        <div class="bloco arte"><img src="marca/fotos/caminhos-7-arte.webp" width="1060" height="720" alt="Arte do 7º Caminhos: uma trama de crochê em verde-musgo, fios vermelhos e recortes de fotografia do mar" loading="lazy"></div>
+        <div class="bloco edicoes">
+          <h3>Anais por edição</h3>
+          <div class="capsulas">
+            <a href="https://labmaes.com.br/eventos/caminhos-do-contemporaneo/2026/anais/" aria-label="2026, Criação, tessituras sensíveis e narrativas em movimento">2026</a>
+            <a href="https://eventos.udesc.br/ocs/index.php/caminhossocontemporaneo/6semcdc" aria-label="2024, Tecituras, universidade, sociedade e manualidades">2024</a>
+            <a href="https://eventos.udesc.br/ocs/index.php/caminhossocontemporaneo/vcaminhos" aria-label="2022, Artes e ofícios: entre história, fazeres e saberes">2022</a>
+            <a href="https://eventos.udesc.br/ocs/index.php/caminhossocontemporaneo/ivcaminhosdocontemporaneo" aria-label="2021, Artes e ofícios no Brasil">2021</a>
+          </div>
+        </div>
+        <div class="bloco bloco--laranja numero"><p>7 edições</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="projetos" aria-labelledby="projetos-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="projetos-h">Projetos do laboratório</h2></div>
+      <div class="faixas">
+        <a class="bloco bloco--rosa" data-textura="grao" href="https://www.udesc.br/ceart/pesquisaepos/editais/set_dcr">
+          <div>
+            <span class="tipo"><svg aria-hidden="true"><use href="#i-projeto"/></svg>Pesquisa, 2025</span>
+            <h3>Docência para público com neurodivergências</h3>
+            <p data-assumed>Adapta os Saberes Sensíveis a estudantes neurodivergentes e testa protótipos acessíveis com professores e alunos.</p>
+            <span class="bloco__link">Ver o edital do projeto</span>
+          </div>
+          <img src="marca/modulos/projeto-docencia.svg" alt="" width="500" height="200" loading="lazy">
+        </a>
+        <a class="bloco bloco--verde" data-textura="grao" href="https://www.udesc.br/ceart/noticia/udesc_esta_com_inscricoes_abertas_para_seminario_de_formacao_continuada_fundamentos_dos_saberes_sensiveis">
+          <div>
+            <span class="tipo"><svg aria-hidden="true"><use href="#i-projeto"/></svg>Extensão, 2024</span>
+            <h3>Fundamentos dos Saberes Sensíveis</h3>
+            <p>Seminário de formação continuada, gratuito e on-line, com encontros mensais de agosto a novembro de 2024.</p>
+            <span class="bloco__link">Ler a notícia do seminário</span>
+          </div>
+          <img src="marca/modulos/projeto-saberes.svg" alt="" width="500" height="200" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="equipe" aria-labelledby="equipe-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="equipe-h">Equipe do laboratório</h2>
+      </div>
+      <div class="grid" data-assumed>
+        <article class="tile tile--portrait span-3">
+          <div class="tile__media"><img src="marca/fotos/mara-rubia.webp" alt="Retrato de Mara Rúbia Sant'Anna" width="400" height="400" loading="lazy"></div>
+          <div><h3>Mara Rúbia Sant'Anna</h3><p>Coordenação</p></div>
+        </article>
+        <article class="tile tile--portrait span-3">
+          <div class="tile__media"><img src="marca/modulos/pessoa-a.svg" alt="" width="400" height="500" loading="lazy"></div>
+          <div><h3>Neide Köhler Schulte</h3><p>Subcoordenação</p></div>
+        </article>
+        <article class="tile tile--portrait span-3">
+          <div class="tile__media"><img src="marca/modulos/pessoa-b.svg" alt="" width="400" height="500" loading="lazy"></div>
+          <div><h3>Pam Ignowski</h3><p>Iniciação científica, Moda</p></div>
+        </article>
+        <article class="tile tile--portrait span-3">
+          <div class="tile__media"><img src="marca/modulos/pessoa-c.svg" alt="" width="400" height="500" loading="lazy"></div>
+          <div><h3>Beatriz Silveira Monteiro</h3><p>Iniciação científica, História</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="chamada">
+        <h2 id="close-h">Anais, livro e revista do LabMAES</h2>
+        <a class="btn btn--primary btn--seta" href="#producoes">Conhecer as produções</a>
+      </div>
+    </div>
+    <div class="closing__links rodape">
+      <div class="grid">
+        <div class="span-4">
+          <p class="lema">Moda, artes, ensino e sociedade na Udesc</p>
+          <address>Av. Madre Benvenuta, 1907, sala 06<br>Itacorubi, Florianópolis, SC</address>
+        </div>
+        <div class="span-2 footer__col"><h3>Laboratório</h3><ul><li><a href="#laboratorio">O que fazemos</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#equipe">Equipe</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Produções</h3><ul><li><a href="#producoes">Destaques</a></li><li><a href="#caminhos">Caminhos do Contemporâneo</a></li><li><a href="https://labmaes.com.br/eventos/caminhos-do-contemporaneo/2026/anais/">Anais por edição</a></li></ul></div>
+        <div class="span-3 footer__col contato"><h3>Contato</h3><ul><li><a href="mailto:labmaes.ceart@udesc.br">Enviar e-mail</a></li><li><a href="https://instagram.com/labmaes">Instagram</a></li><li><a href="https://www.linkedin.com/school/laborat%C3%B3rio-de-moda-artes-ensino-e-sociedade/">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="rodape__base">
+        <div class="apoios" data-assumed>
+          <p>Realização: Udesc Ceart. Apoio: Fapesc e Abepem.</p>
+          <ul>
+            <li><img src="marca/logos/logo-ceart.svg" alt="Udesc Ceart" width="48" height="48" loading="lazy"></li>
+            <li><img src="marca/logos/logo-fapesc.svg" alt="Fapesc" width="45" height="48" loading="lazy"></li>
+            <li><img src="marca/logos/logo-abepem.svg" alt="Abepem" width="72" height="48" loading="lazy"></li>
+          </ul>
+          <p>&copy; 2026 LabMAES, Udesc Ceart</p>
+        </div>
+        <img src="marca/logos/logo-labmaes-branco.svg" alt="LabMAES" width="720" height="131" loading="lazy">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
