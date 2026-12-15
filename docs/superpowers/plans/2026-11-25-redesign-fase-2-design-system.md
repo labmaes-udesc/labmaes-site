@@ -16,7 +16,7 @@
 
 ## Pré-requisitos do ambiente (máquina Windows do usuário)
 
-**Skill.** A `design-taste-frontend` está em `C:\Users\Windows 10\.claude\skills\design-taste-frontend` (nos comandos, `$SKILL`). Precisa de Node 22+ e de Chrome, Edge ou Chromium. Nos comandos Bash deste plano:
+**Skill.** A `design-taste-frontend` fica em `~/.claude/skills/design-taste-frontend` de cada computador (nos comandos, `$SKILL`). Origem: <https://github.com/Leonxlnx/taste-skill>, tag `v2.5.1`, pasta `skills/taste-skill`; para instalar, copiar essa pasta com o nome `design-taste-frontend`. Manter a 2.5.1 até o fim da fase, para o kit das telas não mudar. Precisa de Node 22+ e de Chrome, Edge ou Chromium. Nos comandos Bash deste plano:
 
 ```bash
 SKILL="$HOME/.claude/skills/design-taste-frontend"
